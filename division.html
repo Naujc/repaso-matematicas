@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Practica División - Primaria</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="aciertos.js"></script>
+</head>
+<body>
+<div class="container">
+    <header class="appHeader">
+        <div class="logo">÷</div>
+        <div style="flex:1">
+            <h1>Práctica de división (Primaria)</h1>
+            <p class="lead">Ejercicios adaptados por nivel — practica cociente y resto</p>
+        </div>
+        <nav class="nav" id="mainNav" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="suma.html">Suma</a>
+            <a href="resta.html">Resta</a>
+            <a href="multiplicacion.html">Multiplicación</a>
+            <a href="division.html">División</a>
+        </nav>
+    </header>
+
+    <div class="controls">
+        <div>
+            <label for="nivel">Nivel:</label>
+            <select id="nivel" aria-label="Selecciona nivel">
+                <option value="1">Nivel 1 — 2 dígitos ÷ 1 dígito</option>
+                <option value="2">Nivel 2 — 3 dígitos ÷ 1-2 dígitos</option>
+                <option value="3">Nivel 3 — 4 dígitos ÷ 2 dígitos</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+        <div class="llevadas" id="llevadas"></div>
+        <div id="numDividendo" class="op-linea">Cargando …</div>
+        <div id="numDivisor" class="op-linea">÷ 0</div>
+        <div style="border-top:3px solid black; width:140px; margin:10px 0;"></div>
+        <div style="display:flex;gap:12px;justify-content:center;align-items:center;">
+            <input id="cociente" class="answer" type="number" inputmode="numeric" aria-label="Cociente" placeholder="Cociente" autofocus>
+            <input id="resto" class="answer" type="number" inputmode="numeric" aria-label="Resto" placeholder="Resto">
+        </div>
+    </div>
+
+    <div style="display:flex;gap:8px">
+        <button id="btnNuevaOp" class="btn primary">Nueva operación</button>
+        <button id="btnVerif" class="btn secondary">Verificar</button>
+        <button id="btnSol" class="btn secondary">Mostrar pista</button>
+    </div>
+
+    <div id="mensaje" class="mensaje"></div>
+
+    <div id="procedimiento" style="margin-top:14px"></div>
+
+    <div class="ad-space"><!-- Google AdSense --></div>
+
+</div>
+
+<script src="aciertos.js"></script>
+<script>
+    // Variables de estado
+    let dividendo = 0, divisor = 0;
+    let correctQ = 0, correctR = 0;
+
+    const elNumDiv = document.getElementById('numDividendo');
+    const elDivisor = document.getElementById('numDivisor');
+    const elNivel = document.getElementById('nivel');
+    const elCoc = document.getElementById('cociente');
+    const elRes = document.getElementById('resto');
+    const elMensaje = document.getElementById('mensaje');
+    const elProc = document.getElementById('procedimiento');
+
+    function generarSegunNivel(nivel){
+        if(nivel===1){
+            dividendo = randInt(10,99);
+            divisor = randInt(2,9);
+        } else if(nivel===2){
+            dividendo = randInt(100,999);
+            divisor = randInt(2, Math.min(99, Math.floor(dividendo/2)||2));
+        } else {
+            dividendo = randInt(1000,9999);
+            divisor = randInt(10, Math.min(99, Math.floor(dividendo/2)||10));
+        }
+        // Asegurar divisor <= dividendo
+        if(divisor > dividendo) divisor = Math.floor(dividendo/2) || 1;
+        correctQ = Math.floor(dividendo / divisor);
+        correctR = dividendo % divisor;
+    }
+
+    function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min }
+
+    function mostrarProblema(){
+        // Actualizar panel estilo como en las otras operaciones
+        elNumDiv.textContent = String(dividendo);
+        elDivisor.textContent = '÷ ' + String(divisor);
+        elCoc.value = '';
+        elRes.value = '';
+        elMensaje.textContent = '';
+        elProc.innerHTML = '';
+    }
+
+    function nueva(){
+        const nivel = parseInt(elNivel.value,10);
+        generarSegunNivel(nivel);
+        mostrarProblema();
+    }
+
+    function comprobar(){
+        const q = parseInt(elCoc.value,10);
+        const r = parseInt(elRes.value,10);
+        if(Number.isNaN(q) || Number.isNaN(r)){
+            elMensaje.textContent = 'Introduce cociente y resto (pueden ser 0).';
+            elMensaje.style.color = '#444';
+            return;
+        }
+        if(q === correctQ && r === correctR){
+            try{ if(window.addAcierto) addAcierto('division'); }catch(e){}
+            elMensaje.textContent = '¡Correcto!';
+            elMensaje.style.color = 'var(--good)';
+        } else {
+            elMensaje.textContent = 'Incorrecto. Inténtalo de nuevo o pulsa "Mostrar pista" para recibir una ayuda.';
+            elMensaje.style.color = 'var(--bad)';
+        }
+    }
+
+    function siguiente(){
+        // generar un nuevo ejercicio simple
+        generarSegunNivel(parseInt(elNivel.value,10));
+        mostrarProblema();
+        elMensaje.textContent = '';
+    }
+
+    // Genera una representación simple del procedimiento de la división larga
+    function renderLongDivision(div, divi){
+        const aStr = String(div);
+        let current = 0;
+        let lines = [];
+        let positions = [];
+        let quotientStr = '';
+
+        for(let i=0;i<aStr.length;i++){
+            current = current*10 + parseInt(aStr[i],10);
+            const qd = Math.floor(current / divi);
+            quotientStr += String(qd);
+            const sub = qd*divi;
+            if(qd>0){
+                positions.push({pos:i, sub:sub, current:current});
+                current = current - sub;
+            }
+        }
+
+        // Clean quotient (remove leading zeros)
+        quotientStr = String(parseInt(quotientStr,10));
+
+        // Build text with spacing
+        const left = div.toString();
+        const right = divi.toString();
+        let header = ' '.repeat(right.length+1) + left + ' | ' + right + '\n';
+        header += ' '.repeat(right.length+1 + left.length + 3 - quotientStr.length) + quotientStr + '\n';
+
+        let body = '';
+        let offset = 0;
+        // Re-run to print each subtraction step with spacing
+        current = 0;
+        for(let i=0;i<aStr.length;i++){
+            current = current*10 + parseInt(aStr[i],10);
+            const qd = Math.floor(current / divi);
+            const sub = qd*divi;
+            if(qd>0){
+                const spaces = right.length + 1 + i;
+                body += ' '.repeat(spaces) + sub + '\n';
+                body += ' '.repeat(spaces) + '-'.repeat(String(sub).length) + '\n';
+                current = current - sub;
+                body += ' '.repeat(spaces) + current + '\n';
+            }
+        }
+
+        return header + body;
+    }
+
+    // Generar una pista (no revela el cociente/resultado)
+    function generarPista(div, divi){
+        const aStr = String(div);
+        // número de dígitos del cociente
+        const digC = String(Math.floor(div / divi)).length;
+        // busca la longitud mínima de prefijo del dividendo >= divisor
+        let prefLen = 1;
+        while(prefLen <= aStr.length && parseInt(aStr.slice(0,prefLen),10) < divi){ prefLen++; }
+        if(prefLen > aStr.length) prefLen = aStr.length;
+        const pref = aStr.slice(0,prefLen);
+        let pista = `Pista: el cociente tiene ${digC} dígito${digC>1?'s':''}. Empieza dividiendo los primeros ${prefLen} dígito${prefLen>1?'s':''} del dividendo (${pref}) entre ${divi}. `;
+        pista += 'Si el divisor no cabe, baja la siguiente cifra y continúa.';
+        return pista;
+    }
+
+    // Eventos
+    document.getElementById('btnNuevaOp').addEventListener('click', ()=>{ nueva(); elMensaje.classList.remove('ok','bad'); elProc.innerHTML=''; });
+    document.getElementById('cociente').addEventListener('keypress', function(e){ if(e.key==='Enter') document.getElementById('resto').focus(); });
+    document.getElementById('resto').addEventListener('keypress', function(e){ if(e.key==='Enter') comprobar(); });
+    document.getElementById('btnVerif').addEventListener('click', comprobar);
+    document.getElementById('btnSol').addEventListener('click', ()=>{ 
+        elProc.innerHTML = '<div class="proc">' + generarPista(dividendo, divisor) + '</div>';
+    });
+
+    // Iniciar
+    nueva();
+    try{ if(window.initAciertosPanel) initAciertosPanel('division'); }catch(e){}
+
+    // Marcar enlace activo en el nav
+    (function markActiveNav(){
+        try{
+            const page = window.location.pathname.split('/').pop() || 'index.html';
+            const links = document.querySelectorAll('#mainNav a');
+            links.forEach(a=>{
+                const href = a.getAttribute('href');
+                if(href === page) a.classList.add('active');
+            });
+        }catch(e){ /* no crítico */ }
+    })();
+
+</script>
+
+</body>
+</html>

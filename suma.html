@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sumas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="aciertos.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header class="appHeader">
+        <div class="logo">+</div>
+        <div style="flex:1">
+            <h1>Sumas</h1>
+            <p class="lead">Practica sumas sencillas y con llevadas</p>
+        </div>
+        <nav class="nav" id="mainNav" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="suma.html">Suma</a>
+            <a href="resta.html">Resta</a>
+            <a href="multiplicacion.html">Multiplicación</a>
+            <a href="division.html">División</a>
+        </nav>
+    </header>
+
+    <div class="controls">
+        <div>
+            <label><b>Tipo:</b></label>
+            <select id="tipo">
+                <option value="normal">Normal</option>
+                <option value="llevadas">Con llevadas</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="panel" style="margin-top:14px">
+        <div class="llevadas" id="llevadas"></div>
+        <div id="num1" class="op-linea">0</div>
+        <div id="num2" class="op-linea">+ 0</div>
+        <div style="border-top:3px solid black; width:120px; margin:10px 0;"></div>
+        <input type="number" id="respuesta" placeholder="?" autofocus />
+    </div>
+
+    <div style="display:flex;gap:8px">
+        <button id="btnNuevaOp" class="btn primary">Nueva operación</button>
+        <button id="btnVerif" class="btn secondary">Verificar</button>
+    </div>
+
+    <div id="mensaje" class="mensaje"></div>
+
+    <div class="ad-space"><!-- Google AdSense --></div>
+
+</div>
+
+<script>
+    let correcto=0;
+    function nuevaOperacion(){
+        let tipo=document.getElementById("tipo").value;
+        let a=Math.floor(Math.random()*50)+1;
+        let b=Math.floor(Math.random()*50)+1;
+
+        // Sumas con llevadas
+        if(tipo=="llevadas"){
+            while(a%10+b%10<10){a=Math.floor(Math.random()*50)+1;b=Math.floor(Math.random()*50)+1;}
+            let A=a.toString().padStart(2,'0');
+            let B=b.toString().padStart(2,'0');
+            let llevadas="";
+            for(let i=0;i<A.length;i++){llevadas+=(parseInt(A[i])+parseInt(B[i])>9?"1":" ");}
+            document.getElementById("llevadas").textContent=llevadas;
+        } else {document.getElementById("llevadas").textContent="";}
+
+        correcto=a+b;
+        document.getElementById("num1").textContent=a;
+        document.getElementById("num2").textContent="+ "+b;
+        document.getElementById("respuesta").value="";
+        document.getElementById("mensaje").textContent="";
+    }
+
+    function verificar(){
+        let resp=parseInt(document.getElementById("respuesta").value);
+        if(resp===correcto){
+            document.getElementById("mensaje").textContent="¡Correcto!";
+            document.getElementById("mensaje").classList.add('ok');
+            setTimeout(()=>document.getElementById("mensaje").classList.remove('ok'),800);
+            try{ if(window.addAcierto) addAcierto('suma'); }catch(e){}
+            nuevaOperacion();
+        }
+        else{document.getElementById("mensaje").textContent="Incorrecto";document.getElementById("mensaje").classList.add('bad');setTimeout(()=>document.getElementById("mensaje").classList.remove('bad'),800);}    }
+
+    document.getElementById('btnNuevaOp').addEventListener('click', nuevaOperacion);
+    document.getElementById('btnVerif').addEventListener('click', verificar);
+    document.getElementById('respuesta').addEventListener('keypress', function(e){ if(e.key==='Enter') verificar(); });
+
+    nuevaOperacion();
+    try{ if(window.initAciertosPanel) initAciertosPanel('suma'); }catch(e){}
+
+    (function markActiveNav(){ try{const page = window.location.pathname.split('/').pop() || 'index.html'; const links = document.querySelectorAll('#mainNav a'); links.forEach(a=>{ if(a.getAttribute('href')===page) a.classList.add('active'); });}catch(e){} })();
+    </script>
+
+</div>
+
+</body>
+</html>

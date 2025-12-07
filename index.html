@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Juego de Matemáticas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="aciertos.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header class="appHeader">
+        <div class="logo">÷</div>
+        <div style="flex:1">
+            <h1>Juego de Matemáticas</h1>
+            <p class="lead">Elige una operación para practicar</p>
+        </div>
+        <nav class="nav" id="mainNav" aria-label="Navegación principal">
+            <a href="index.html">Inicio</a>
+            <a href="suma.html">Suma</a>
+            <a href="resta.html">Resta</a>
+            <a href="multiplicacion.html">Multiplicación</a>
+            <a href="division.html">División</a>
+        </nav>
+    </header>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+        <button class="btn primary" onclick="location.href='suma.html'">Sumas</button>
+        <button class="btn primary" onclick="location.href='resta.html'">Restas</button>
+        <button class="btn primary" onclick="location.href='multiplicacion.html'">Multiplicaciones</button>
+        <button class="btn primary" onclick="location.href='division.html'">Divisiones</button>
+    </div>
+
+    <div class="ad-space"><!-- Google AdSense --></div>
+
+</div>
+
+<script>
+    (function markActiveNav(){
+        try{const page = window.location.pathname.split('/').pop() || 'index.html'; const links = document.querySelectorAll('#mainNav a'); links.forEach(a=>{ if(a.getAttribute('href')===page) a.classList.add('active'); });}catch(e){}
+    })();
+    try{ if(window.initAciertosPanel) initAciertosPanel(); }catch(e){}
+</script>
+
+</body>
+</html>

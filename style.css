@@ -1,0 +1,171 @@
+/* ====== Import & Variables ====== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root{
+	--bg: #eaf6ff;
+	--card: #ffffff;
+	--accent: #0b84ff;
+	--accent-2: #5cc8ff;
+	--good: #16a34a;
+	--bad: #e11d48;
+	--muted: #6b7280;
+	--container-width: 820px;
+	--panel-radius: 12px;
+}
+
+/* ====== Reset y base ====== */
+*{ box-sizing: border-box }
+body{
+	font-family: Poppins, Inter, Arial, sans-serif;
+	background: linear-gradient(180deg,var(--bg),#f7fbff);
+	margin: 0;
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	padding: 36px;
+	color: #07203a;
+}
+
+/* ====== Contenedor principal ====== */
+.container{
+	width: var(--container-width);
+	max-width: 96%;
+	background: var(--card);
+	border-radius: var(--panel-radius);
+	box-shadow: 0 12px 40px rgba(8,30,60,0.08);
+	padding: 26px;
+}
+
+/* ====== Cabecera / Navegación ====== */
+.appHeader{ display:flex; align-items:center; gap:14px; margin-bottom:8px }
+.logo{ width:54px; height:54px; display:inline-grid; place-items:center; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:white; border-radius:12px; font-weight:700; font-size:20px }
+h1{ margin:0; font-size:20px }
+.lead{ margin:0; color:var(--muted); font-size:13px }
+.nav{ margin-left:auto; display:flex; gap:8px; align-items:center }
+.nav a{
+	padding:8px 12px;
+	border-radius:8px;
+	text-decoration:none;
+	color:var(--muted);
+	font-weight:600;
+	background:transparent;
+	border:1px solid transparent;
+	transition: all .14s ease;
+}
+.nav a:hover{ background: rgba(11,132,255,0.06); color: var(--accent) }
+.nav a.active{ background: var(--accent); color: white; box-shadow: 0 8px 20px rgba(11,132,255,0.18) }
+
+/* ====== Controles (nivel, botones) ====== */
+.controls{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px }
+label{ font-weight:600; color:#0f172a }
+select, input[type=number]{ font-size:15px; padding:8px 10px; border-radius:10px; border:1px solid #e6eef9; background:#fbfeff }
+
+/* ====== Layout del ejercicio ====== */
+.problem{ margin-top:18px; display:flex; flex-direction:column; gap:18px; align-items:center; justify-content:center }
+
+/* Panel reutilizable (suma/resta/mult/div) */
+.panel{
+	background: white;
+	padding: 20px;
+	display: inline-block;
+	border-radius: var(--panel-radius);
+	box-shadow: 0 8px 24px rgba(8,30,60,0.06);
+	margin-bottom: 20px;
+	text-align: center;
+	width: 100%;
+	max-width: 600px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.op-linea{ font-size:40px; margin-bottom:10px }
+.llevadas{ font-size:25px; height:30px; margin-bottom:-10px }
+
+/* ====== Respuestas y controles a la derecha/centro (alineados) ====== */
+.answers{ display:flex; flex-direction:column; gap:12px; align-items:center }
+.row{ display:flex; gap:10px; align-items:center }
+input.answer{ width:160px; padding:14px; font-size:24px; text-align:center; border-radius:10px; border:1px solid #e6eef9; background:#fbfeff }
+
+/* ====== Botones ====== */
+.btn{ display:inline-flex; gap:8px; align-items:center; justify-content:center; padding:10px 14px; border-radius:10px; border:none; font-size:15px; cursor:pointer; transition: transform .12s ease, box-shadow .12s ease }
+.btn:active{ transform: translateY(1px) }
+.btn.primary{ background: var(--accent); color:white; box-shadow: 0 6px 18px rgba(11,132,255,0.18) }
+.btn.secondary{ background:#f1fbff; color:var(--accent); border:1px solid #d8f0ff }
+
+/* ====== Mensajes y estadísticas ====== */
+.mensaje{ font-weight:700; margin-top:14px; min-height:30px; transition: transform .18s ease, color .18s ease }
+.mensaje.ok{ color: var(--good); transform: scale(1.03) }
+.mensaje.bad{ color: var(--bad); transform: translateY(-2px) }
+.stats{ margin-top:12px; display:flex; gap:18px; font-weight:600; color:#0f172a }
+.chip{ background:#f5fbff; padding:8px 10px; border-radius:999px; font-weight:700; color:var(--accent) }
+
+/* ====== Misc (inputs, pre) ====== */
+input{ font-size:35px; width:120px; text-align:center; margin:5px }
+pre.proc{ background:#fff; border:1px dashed #d9e8ff; padding:12px; border-radius:8px; overflow:auto }
+/* Línea divisora centrada */
+div[style*="border-top:3px solid black"]{ margin-left: auto !important; margin-right: auto !important; display: block !important; }
+/* ====== Panel de aciertos ====== */
+.aciertos-panel{
+	background: white;
+	padding: 16px;
+	border-radius: var(--panel-radius);
+	box-shadow: 0 8px 24px rgba(8,30,60,0.06);
+	border: 1px solid #e6eef9;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	align-items: flex-start;
+	width: 100%;
+}
+/* Versión inline (en index.html dentro del container) */
+.aciertos-panel.aciertos-panel-inline{
+	margin-top: 20px;
+}
+/* Versión fixed (en operaciones a la izquierda arriba) */
+.aciertos-panel.aciertos-panel-fixed{
+	position: fixed !important;
+	left: 18px !important;
+	top: 18px !important;
+	right: auto !important;
+	z-index: 1200 !important;
+	width: auto !important;
+	min-width: 200px;
+	max-width: 280px;
+}
+.aciertos-panel .ap-head{ font-weight:800; color:var(--accent); font-size:14px; margin-bottom:4px }
+.aciertos-panel .ap-body{ display:flex; gap:12px; flex-wrap:wrap; width:100% }
+.aciertos-panel.aciertos-panel-fixed .ap-body{ flex-direction:column; gap:8px }
+.aciertos-panel .ap-item{ display:inline-flex; align-items:center; gap:6px; padding:8px 12px; font-size:13px }
+.aciertos-panel .ap-footer{ font-size:13px; color:#0b1726; display:flex; align-items:center; gap:12px; width:100% }
+.aciertos-panel.aciertos-panel-fixed .ap-footer{ flex-direction:column; align-items:flex-start }
+
+/* Responsive para versión fixed */
+@media (max-width:680px){ .aciertos-panel.aciertos-panel-fixed{ left:8px; top:8px; min-width:160px; max-width:calc(100vw - 32px); padding:12px } }
+
+/* ====== Publicidad (Google AdSense) ====== */
+.ad-space{
+	background: #f5fbff;
+	border: 2px dashed #d8f0ff;
+	border-radius: var(--panel-radius);
+	padding: 20px;
+	margin-top: 30px;
+	text-align: center;
+	min-height: 250px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--muted);
+	font-size: 14px;
+	font-style: italic;
+}
+
+/* ====== Responsive ====== */
+@media (max-width:1200px){ .division-panel{ width:560px } }
+@media (max-width:920px){ .division-panel{ width:460px } .division-panel .op-linea{ font-size:128px } #numDivisor{ font-size:128px } }
+@media (max-width:680px){
+	.division-panel{ width:100%; margin-bottom:12px; padding:14px }
+	.answers{ width:100% }
+	.division-panel .op-linea{ font-size:88px }
+	#numDivisor{ font-size:88px }
+}
+
